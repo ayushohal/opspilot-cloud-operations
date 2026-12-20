@@ -88,9 +88,19 @@ The unit tests and production build require no database. The Atlas suite creates
 
 ## Screenshots
 
-- Dashboard with seeded metrics and charts. *Add a verified screenshot here before submission.*
-- Incident details and resolution workflow. *Add a verified screenshot here before submission.*
-- Resource inventory with its simulation label. *Add a verified screenshot here before submission.*
+The screenshots show the running application with seeded demonstration records in an isolated MongoDB Atlas database.
+
+### Operations dashboard
+
+![Operations dashboard with incident metrics, severity and status charts, recent activity, and deployments](docs/screenshots/dashboard.png)
+
+### Incident resolution
+
+![Resolved critical payment incident with an assigned engineer and saved resolution notes](docs/screenshots/incident-resolution.png)
+
+### Simulated resource inventory
+
+![Resource inventory showing the simulated monthly cost, resource distribution, and inventory filters](docs/screenshots/resource-inventory.png)
 
 ## Limitations and future work
 
@@ -98,4 +108,6 @@ OpsPilot is a single-workspace assessment demo. Service health and deployment re
 
 ## AI assistance
 
-Codex assisted with implementation, dependency setup, testing, and documentation. [Code0 usage](docs/code0-usage.md) contains slots for the author’s verified Code0 activities.
+I used Code0 to plan the Express and MongoDB setup, authentication and the operations API, repeatable seeding and isolated Atlas tests, the React dashboard, and the local setup and submission workflow. [Code0 usage](docs/code0-usage.md) records the five tasks, Code0's contribution, and the checks used to verify the implementation.
+
+Codex assisted with implementation, dependency setup, testing, and documentation.
