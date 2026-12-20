@@ -1,0 +1,16 @@
+{
+  "name": "opspilot",
+  "private": true,
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "setup": "npm ci --prefix server && npm ci --prefix client",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev",
+    "dev": "concurrently --kill-others-on-fail -n api,web \"npm run server\" \"npm run client\"",
+    "test": "npm --prefix server test",
+    "test:atlas": "npm --prefix server run test:atlas",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": { "concurrently": "^9.2.1" }
+}

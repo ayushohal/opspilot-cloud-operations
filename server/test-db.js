@@ -1,43 +1,23 @@
-require("dotenv").config();
-
-const { MongoClient } = require("mongodb");
+const path = require('node:path');
+const dotenv = require('dotenv');
+const { connectDatabase } = require('./config/database');
 
 async function testDatabase() {
-  const client = new MongoClient(process.env.MONGODB_URI);
-
-  try {
-    await client.connect();
-
-    const db = client.db(process.env.DB_NAME);
-
-    await db.command({ ping: 1 });
-    console.log("MongoDB connection successful!");
-
-    const collection = db.collection("_setup_checks");
-
-    const result = await collection.insertOne({
-      message: "OpsPilot database setup test",
-      createdAt: new Date()
-    });
-
-    console.log("Test document inserted:", result.insertedId);
-
-    const document = await collection.findOne({
-      _id: result.insertedId
-    });
-
-    console.log("Test document retrieved:", document);
-
-    await collection.deleteOne({ _id: result.insertedId });
-
-    console.log("Test document deleted successfully!");
-    console.log("MongoDB read/write test passed.");
-  } catch (error) {
-    console.error("MongoDB test failed:", error.message);
+  dotenv.config({ path: path.join(__dirname, '.env'), quiet: true });
+  const { MONGODB_URI, DB_NAME } = process.env;
+  if (!MONGODB_URI || !DB_NAME) {
+    console.error('Set MONGODB_URI and DB_NAME before checking MongoDB connectivity.');
     process.exitCode = 1;
-  } finally {
+    return;
+  }
+  try {
+    const { client } = await connectDatabase(MONGODB_URI, DB_NAME);
     await client.close();
+    console.log('MongoDB ping passed.');
+  } catch (error) {
+    console.error('MongoDB ping failed:', error.name, error.code || '');
+    process.exitCode = 1;
   }
 }
 
-testDatabase();
+void testDatabase();
