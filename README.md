@@ -106,8 +106,20 @@ The screenshots show the running application with seeded demonstration records i
 
 OpsPilot is a single-workspace assessment demo. Service health and deployment records are entered manually or seeded. Cloud cost and inventory values are simulated. Before opening registration on a public deployment, add login and registration rate limits, account recovery, and email verification. Host the frontend behind a same-origin HTTPS reverse proxy for `/api` and configure SPA fallback for frontend routes.
 
-## AI assistance
+## Code0 assistance
 
 I used Code0 to plan the Express and MongoDB setup, authentication and the operations API, repeatable seeding and isolated Atlas tests, the React dashboard, and the local setup and submission workflow. [Code0 usage](docs/code0-usage.md) records the five tasks, Code0's contribution, and the checks used to verify the implementation.
 
 Codex assisted with implementation, dependency setup, testing, and documentation.
+
+I used Code0 during planning to turn the MERN assessment brief into five workstreams for the existing OpsPilot repository. The plan recorded constraints such as preserving the local environment file, using the official MongoDB driver, enforcing roles in the API, and isolating Atlas test writes. Code0's documented contribution was planning. Codex assisted with implementation, testing, and documentation.
+
+The source is the approved Code0 plan titled **Build OpsPilot for the MERN assessment**, linked by Code0's generated task note for plan `6b2786b318b0984e771427d7`. The verification column identifies the project files and checks used to review the resulting work.
+
+| Task | Prompt or activity | Code0 contribution | Independent verification | Outcome |
+| --- | --- | --- | --- | --- |
+| Express and MongoDB setup | Plan the Atlas connection and preserve the existing configuration | Proposed a shared MongoClient, readiness check, and separate Express app and startup entry point | Reviewed [database configuration](../server/config/database.js), [startup](../server/server.js), and the health check in the [test report](testing.md) | The running API answered its Atlas readiness check |
+| Authentication and operations API | Plan protected routes, roles, and validation for incident and service management | Mapped viewer, engineer, and admin permissions and specified request validation, ID handling, and consistent API errors | Reviewed the [API reference](api-documentation.md) and the role and CRUD tests in the [Atlas suite](../server/tests/atlas.test.js) | Unauthorized writes were rejected and permitted operations passed |
+| Demo seed and isolated tests | Plan repeatable seed data and Atlas integration testing | Specified stable seed identifiers, insert-only upserts, environment-based admin setup, and randomly named test databases | Reviewed the [seed script](../server/scripts/seed.js) and the repeat-seed and persistence checks in the [test report](testing.md) | Seeding twice preserved record counts, and data survived an API restart |
+| React dashboard and workflows | Plan the authenticated dashboard, navigation, forms, and role-aware controls | Broke the UI into protected routes, shared components, and API-backed pages, including charts and simulated inventory | Reviewed the [frontend routes](../client/src/App.jsx), the production build and browser results in the [test report](testing.md), and the [screenshots](../README.md#screenshots) | The production build passed and the main workflows ran in Edge |
+| Local setup and submission | Plan developer commands and assessment documentation | Listed root install, run, seed, build, and test commands and proposed separate architecture, API, and testing guides | Reviewed the [root scripts](../package.json), [README](../README.md), and [clean install result](testing.md) | The documented install and build commands passed in a clean directory |
